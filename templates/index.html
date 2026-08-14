@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Timeline</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Profile Section -->
+
+        <div class="profile-card">
+
+            <div>
+
+                {% if profile.profile_image %}
+
+                <img
+                    src="/{{ profile.profile_image }}"
+                    alt="Profile"
+                    class="profile-pic">
+
+                {% else %}
+
+                <img
+                    src="/static/profile.jpg"
+                    alt="Profile"
+                    class="profile-pic">
+
+                {% endif %}
+
+            </div>
+
+            <div class="profile-info">
+
+                <h2>{{ profile.username }}</h2>
+
+                <a href="/logout">Logout</a>
+
+                <div class="stats">
+
+                    <div>
+                        <strong>{{ photos|length }}</strong>
+                        <span>Posts</span>
+                    </div>
+
+                    <div>
+                        <strong>240</strong>
+                        <span>Followers</span>
+                    </div>
+
+                    <div>
+                        <strong>410</strong>
+                        <span>Following</span>
+                    </div>
+
+                </div>
+
+                <p class="bio">
+                    📸 Photo Timeline <br>
+                    Find memories instantly using Year & Month.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Change Profile Picture -->
+
+        <div class="card">
+
+            <h3>Profile Picture</h3>
+
+            <form
+                action="/upload-profile"
+                method="post"
+                enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    name="file"
+                    required>
+
+                <button type="submit">
+                    Change Profile Picture
+                </button>
+
+            </form>
+
+            <br>
+
+            <form action="/delete-profile"
+                  method="post">
+
+                <button type="submit">
+                    Delete Profile Picture
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Upload Photo -->
+
+        <div class="card">
+
+            <h3>Upload Photo</h3>
+
+            <form
+                action="/upload"
+                method="post"
+                enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    name="file"
+                    required>
+
+                <input
+                    type="number"
+                    name="year"
+                    placeholder="Year"
+                    required>
+
+                <input
+                    type="number"
+                    name="month"
+                    placeholder="Month"
+                    min="1"
+                    max="12"
+                    required>
+
+                <button type="submit">
+                    Upload Photo
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Timeline Search -->
+
+        <div class="card">
+
+            <h3>Timeline Search</h3>
+
+            <form
+                action="/search"
+                method="post">
+
+                <input
+                    type="number"
+                    name="year"
+                    placeholder="Search Year"
+                    required>
+
+                <input
+                    type="number"
+                    name="month"
+                    placeholder="Search Month"
+                    min="1"
+                    max="12"
+                    required>
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- No Photos -->
+
+        {% if photos|length == 0 %}
+
+        <div class="empty-message">
+
+            No photos uploaded in this year and month
+
+        </div>
+
+        {% endif %}
+
+        <!-- Photo Grid -->
+
+        <div class="grid">
+
+            {% for photo in photos %}
+
+            <a
+                href="/{{ photo.image_url }}"
+                target="_blank">
+
+                <img
+                    src="/{{ photo.image_url }}"
+                    alt="Photo">
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
